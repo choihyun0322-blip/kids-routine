@@ -104,14 +104,15 @@ html.modal-open,html.modal-open body{overflow:hidden}
 
 /* ===== 본문 ===== */
 main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:10px clamp(12px,2.4vw,24px) 26px}
-.panel{--acc:#f59e0b;--soft:#fff3d6}
+.panel{--acc:#f59e0b;--tint:#fff3d6}
 .hero{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:16px 18px;border-radius:var(--radius);
-  background:linear-gradient(120deg,var(--soft) 0%,#fff 72%);
+  background:linear-gradient(120deg,var(--tint) 0%,#fff 72%);
   border:1px solid var(--line);box-shadow:var(--shadow);
 }
 .hero-left{display:flex;align-items:center;gap:14px;min-width:0}
+.hero-left>div{min-width:0}
 .hero-emoji{
   flex:0 0 auto;width:64px;height:64px;border-radius:22px;background:#fff;
   display:grid;place-items:center;font-size:2rem;
@@ -121,7 +122,7 @@ main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:10px clamp(12px,2.
 .hero-title b{color:var(--acc);-webkit-text-fill-color:currentColor}
 .hero-sub{margin-top:4px;font-size:.84rem;color:var(--soft);font-weight:600}
 .cd-chip{
-  display:inline-flex;align-items:center;gap:5px;margin-top:7px;
+  display:inline-flex;align-items:center;gap:5px;margin-top:7px;white-space:nowrap;max-width:100%;
   padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);
   font-size:.76rem;font-weight:800;color:var(--soft);font-variant-numeric:tabular-nums;
 }
@@ -143,7 +144,7 @@ main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:10px clamp(12px,2.
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .card-head h2{font-size:.98rem;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
 .pill{
-  padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink);
+  padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--ink);
   font-size:.74rem;font-weight:900;font-variant-numeric:tabular-nums;
 }
 .list{display:grid;gap:8px}
@@ -155,7 +156,7 @@ main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:10px clamp(12px,2.
 }
 .item:hover{transform:translateY(-1px);background:#faf8f3}
 .item:active{transform:scale(.987)}
-.item.done{background:var(--soft);border-color:var(--acc)}
+.item.done{background:var(--tint);border-color:var(--acc)}
 .item-emoji{
   width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;
   font-size:1.6rem;line-height:1;box-shadow:0 1px 0 rgba(42,39,64,.05), inset 0 0 0 1px rgba(42,39,64,.04);
@@ -177,7 +178,7 @@ main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:10px clamp(12px,2.
 
 .next-card{
   display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:var(--radius);
-  background:linear-gradient(120deg,#fff,var(--soft));border:1px solid var(--line);box-shadow:var(--shadow);
+  background:linear-gradient(120deg,#fff,var(--tint));border:1px solid var(--line);box-shadow:var(--shadow);
 }
 .next-emoji{font-size:1.9rem;line-height:1}
 .next-body{min-width:0}
@@ -340,7 +341,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   .two{grid-template-columns:1fr 1fr}
 }
 @media (max-width:420px){
-  .tool{width:33px;height:33px;font-size:.95rem}
+  .tool{width:36px;height:36px;font-size:.95rem;border-radius:12px}
   .logoTxt{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -400,7 +401,7 @@ window.addEventListener('unhandledrejection',function(e){window.__kidsErrors.pus
 
 /* ============================================================
    아이 루틴 대시보드 v1.0.0
-   - Firebase·서버 없이 localStorage 에만 저장 (기기별 독립)
+   - 서버·클라우드 없이 localStorage 에만 저장 (기기별 독립)
    - 순수 루틴 체크 + 별 도장 + 친구 도감 + 보상 목표
 ============================================================ */
 var KEY='kids_routine_v1_state';
@@ -454,6 +455,22 @@ var PRAISES=[
   '한 번 더 웃는 하루가 되길 바라요.'
 ];
 
+var CITIES=[
+  ['서울',37.5665,126.9780],['수원',37.2636,127.0286],['성남',37.4200,127.1267],['용인',37.2411,127.1776],
+  ['인천',37.4563,126.7052],['부천',37.5034,126.7660],['안양',37.3943,126.9568],['안산',37.3219,126.8309],
+  ['화성',37.1995,126.8312],['평택',36.9921,127.1129],['광명',37.4786,126.8646],['시흥',37.3800,126.8030],
+  ['군포',37.3617,126.9352],['오산',37.1499,127.0697],['의왕',37.3449,126.9683],['하남',37.5393,127.2148],
+  ['고양',37.6584,126.8320],['김포',37.6153,126.7156],['의정부',37.7381,127.0338],['남양주',37.6360,127.2165],
+  ['부산',35.1796,129.0756],['대구',35.8714,128.6014],['대전',36.3504,127.3845],['광주',35.1595,126.8526],
+  ['울산',35.5384,129.3114],['세종',36.4800,127.2890],['창원',35.2280,128.6811],['청주',36.6424,127.4890],
+  ['전주',35.8242,127.1480],['천안',36.8151,127.1139],['춘천',37.8813,127.7300],['강릉',37.7519,128.8761],
+  ['포항',36.0190,129.3435],['목포',34.8118,126.3922],['여수',34.7604,127.6622],['순천',34.9506,127.4872],
+  ['제주',33.4996,126.5312],['서귀포',33.2541,126.5600]
+];
+function findCity(name){
+  for(var i=0;i<CITIES.length;i++) if(CITIES[i][0]===name) return CITIES[i];
+  return CITIES[0];
+}
 var WD=['일','월','화','수','목','금','토'];
 var WCODE={0:['☀️','맑음'],1:['🌤️','대체로 맑음'],2:['⛅','구름 조금'],3:['☁️','흐림'],45:['🌫️','안개'],48:['🌫️','안개'],51:['🌦️','이슬비'],53:['🌦️','이슬비'],55:['🌧️','비'],56:['🌧️','비'],57:['🌧️','비'],61:['🌧️','비'],63:['🌧️','비'],65:['🌧️','비'],66:['🌧️','비'],67:['🌧️','비'],71:['🌨️','눈'],73:['🌨️','눈'],75:['❄️','눈'],77:['❄️','눈'],80:['🌦️','소나기'],81:['🌧️','소나기'],82:['⛈️','강한 소나기'],85:['🌨️','눈'],86:['❄️','눈'],95:['⛈️','천둥번개'],96:['⛈️','천둥번개'],99:['⛈️','천둥번개']};
 
@@ -611,8 +628,8 @@ function countdownText(){
   if(!s||!d) return '';
   var a=parseHM(s),b=parseHM(d); if(b<=a) return '';
   var cur=minutesNow();
-  if(cur<a) return '⏰ '+s+'에 루틴을 시작해요';
-  if(cur>=b) return '🎉 오늘 루틴 끝! 좋은 하루 보내요';
+  if(cur<a) return '⏰ '+s+'에 시작해요';
+  if(cur>=b) return '🎉 오늘 루틴 끝!' ;
   return '🚀 출발까지 '+Math.ceil(b-cur)+'분';
 }
 function updateClock(){
@@ -757,6 +774,16 @@ function praiseOfDay(){
   var idx=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%PRAISES.length;
   return PRAISES[idx];
 }
+function nextCardHTML(){
+  var k=currentTab(),nx=nextItem(k);
+  if(nx){
+    return '<section class="next-card"><span class="next-emoji" aria-hidden="true">'+esc(nx.e)+'</span><div class="next-body"><div class="next-tag">다음 할 일</div><div class="next-title">'+esc(nx.t)+'</div>'+(nx.at?'<div class="next-time">⏰ '+esc(nx.at)+'</div>':'')+'</div></section>';
+  }
+  var total=todayCount(),goal=state.settings.rewardGoal,since=sinceClaim(),left=Math.max(0,goal-since);
+  return '<section class="next-card"><span class="next-emoji" aria-hidden="true">🎉</span><div class="next-body"><div class="next-tag">오늘 루틴 완료</div>'+
+    '<div class="next-title">오늘 별 '+total+'개를 모았어요!</div>'+
+    '<div class="next-time">'+(left>0?'다음 보상까지 '+left+'개 남았어요':'보상을 받을 수 있어요 🎁')+'</div></div></section>';
+}
 function renderPanel(){
   var k=currentTab(),d=DEFS[k],items=itemsOf(k),done=countOf(k),total=items.length;
   var pct=total?Math.round(done/total*100):0;
@@ -770,12 +797,9 @@ function renderPanel(){
       '<span class="item-check" aria-hidden="true">'+(on?'⭐':'✓')+'</span></button>';
   }).join('');
 
-  var nx=nextItem(k);
-  var nextHTML=nx?
-    '<section class="next-card"><span class="next-emoji" aria-hidden="true">'+esc(nx.e)+'</span><div class="next-body"><div class="next-tag">다음 할 일</div><div class="next-title">'+esc(nx.t)+'</div>'+(nx.at?'<div class="next-time">⏰ '+esc(nx.at)+'</div>':'')+'</div></section>'
-    :'<section class="next-card"><span class="next-emoji" aria-hidden="true">🎉</span><div class="next-body"><div class="next-tag">오늘 루틴 완료</div><div class="next-title">모두 끝냈어요! 정말 잘했어요</div></div></section>';
+  var nextHTML=nextCardHTML();
 
-  main.innerHTML='<section class="panel" style="--acc:'+d.acc+';--soft:'+d.soft+'">'+
+  main.innerHTML='<section class="panel" style="--acc:'+d.acc+';--tint:'+d.soft+'">'+
     '<div class="hero">'+
       '<div class="hero-left"><div class="hero-emoji" aria-hidden="true">'+d.emoji+'</div>'+
         '<div><h1 class="hero-title">'+heroTitle(k)+'</h1>'+
@@ -811,11 +835,13 @@ function renderAll(){ renderHeader(); renderTabs(); renderPanel(); }
 function refreshMain(){ renderHeader(); renderTabs(); renderPanel(); }
 
 function renderNext(){
-  var k=currentTab(),nx=nextItem(k),el=document.querySelector('.next-card');
+  var el=document.querySelector('.next-card');
   if(!el) return;
-  el.innerHTML=nx?
-    '<span class="next-emoji" aria-hidden="true">'+esc(nx.e)+'</span><div class="next-body"><div class="next-tag">다음 할 일</div><div class="next-title">'+esc(nx.t)+'</div>'+(nx.at?'<div class="next-time">⏰ '+esc(nx.at)+'</div>':'')+'</div>'
-    :'<span class="next-emoji" aria-hidden="true">🎉</span><div class="next-body"><div class="next-tag">오늘 루틴 완료</div><div class="next-title">모두 끝냈어요! 정말 잘했어요</div></div>';
+  var tmp=document.createElement('div');
+  tmp.innerHTML=nextCardHTML();
+  var card=tmp.firstElementChild;
+  el.className=card.className;
+  el.innerHTML=card.innerHTML;
 }
 function renderSideCards(){
   var s=document.getElementById('cardStamps'); if(s) s.innerHTML=stampsCardHTML();
@@ -870,7 +896,8 @@ function celebrate(kind){
   state.daily.praised[kind]=1; save();
   confetti(70); ding(true);
   toast(DEFS[kind].title+' 완성! 별 도장을 다 모았어요 🎉');
-  speak('우와, '+state.settings.kidName+'야! '+DEFS[kind].title+'을 모두 끝냈어요. 정말 잘했어요!');
+  var nm=state.settings.kidName;
+  speak('우와'+(nm==='우리아이'?'':', '+nm+'야')+'! '+DEFS[kind].title+'을 모두 끝냈어요. 정말 잘했어요!');
 }
 
 /* ---------- 체크 ---------- */
@@ -902,7 +929,8 @@ function toggleItem(btn){
         var c=CHARS[afterUn-1];
         confetti(40);
         toast('새 친구 '+c.e+' '+c.n+'를 만났어요!');
-        speak(c.n+'를 만났어요! 축하해요, '+state.settings.kidName+'야!');
+        var nm2=state.settings.kidName;
+        speak(c.n+'를 만났어요! 축하해요'+(nm2==='우리아이'?'':', '+nm2+'야')+'!');
       }
     }
   }
@@ -956,7 +984,7 @@ function openWelcome(){
     '<p class="sheet-desc" style="margin-top:8px">우리 아이 하루 루틴을 함께 만들어 봐요.<br>아이 이름을 적으면 대시보드에 크게 보여요.</p></div>'+
     '<input id="welcomeName" class="input" maxlength="12" placeholder="우리아이 (그대로 써도 좋아요)">'+
     '<div class="sheet-actions" style="justify-content:center"><button class="btn ghost" id="welcomeSkip">그냥 시작</button><button class="btn primary" id="welcomeOk">시작하기</button></div>'+
-    '<p class="hint" style="text-align:center">체크·별·이름은 <b>이 기기에만</b> 저장돼요.<br>링크를 받은 친구마다 각자 따로 저장됩니다.</p>',{focus:true,locked:true});
+    '<p class="hint" style="text-align:center">체크·별·이름은 <b>이 기기에만</b> 저장돼요.<br>링크를 받은 친구마다 각자 따로 저장됩니다.<br>홈 화면에 추가하면 앱처럼 열 수 있어요.</p>',{focus:true,locked:true});
   var input=document.getElementById('welcomeName');
   function start(name){
     state.settings.kidName=cleanName(name);
@@ -992,7 +1020,8 @@ function claimReward(){
     if(state.rewards.history.length>50) state.rewards.history.shift();
     save(); updateNumbers();
     confetti(90); ding(true);
-    speak('축하해요, '+state.settings.kidName+'야! 약속한 보상을 받았어요.');
+    var nm3=state.settings.kidName;
+    speak('축하해요'+(nm3==='우리아이'?'':', '+nm3+'야')+'! 약속한 보상을 받았어요.');
     toast('🎁 보상 기록을 남겼어요!');
   },{primary:true});
 }
@@ -1050,14 +1079,12 @@ function refreshWeather(force){
   if(weatherState==='loading') return;
   weatherState='loading';
   var region=state.settings.region||'서울';
+  var city=findCity(region);
   if(!cached) el.innerHTML=weatherShell('<div class="weather"><div class="w-emoji">🌤️</div><div><div class="w-temp">--°</div><div class="w-desc">날씨를 불러오는 중…</div></div></div>');
-  getJSON('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(region)+'&count=1&language=ko&format=json')
-  .then(function(g){
-    var hit=g&&g.results&&g.results[0];
-    if(!hit) throw new Error('no place');
-    var url='https://api.open-meteo.com/v1/forecast?latitude='+hit.latitude+'&longitude='+hit.longitude+
-      '&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1';
-    return getJSON(url).then(function(w){ return {place:hit.name,current:w.current,daily:w.daily}; });
+  getJSON('https://api.open-meteo.com/v1/forecast?latitude='+city[1]+'&longitude='+city[2]+
+    '&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1')
+  .then(function(w){
+    return {place:city[0],current:w.current,daily:w.daily};
   })
   .then(function(data){
     weatherState='idle';
@@ -1114,8 +1141,9 @@ function openSettings(){
     '<button data-mode="weekday" class="seg-btn'+(modeCur==='weekday'?' on':'')+'">평일</button>'+
     '<button data-mode="weekend" class="seg-btn'+(modeCur==='weekend'?' on':'')+'">주말</button>'+
     '</div><p class="hint">자동은 토·일요일에 주말 루틴을 보여 줘요. 공휴일에는 주말로 바꿔 쓰세요.</p></div>'+
-  '<div class="sec"><h3>🌤️ 날씨 지역</h3><div class="inline-row">'+
-    '<input id="setRegion" class="input" maxlength="20" value="'+esc(state.settings.region)+'" placeholder="예: 수원"><button class="btn ghost" id="setRegionSave">적용</button></div></div>'+
+  '<div class="sec"><h3>🌤️ 날씨 지역</h3>'+
+    '<select id="setRegion" class="input">'+CITIES.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===findCity(state.settings.region)[0]?' selected':'')+'>'+c[0]+'</option>';}).join('')+'</select>'+
+    '<p class="hint">날씨는 Open-Meteo에서 무료로 받아 와요.</p></div>'+
   '<div class="sec"><h3>🔔 소리</h3><label class="check"><input type="checkbox" id="setSound"'+(state.settings.sound?' checked':'')+'> 도장 소리·칭찬 목소리</label></div>'+
   '<div class="sec"><h3>🧩 루틴 편집</h3>'+
     '<p class="hint">이름·아이콘·시간을 바꾸고 순서를 옮길 수 있어요. 우리 아이에게 맞게 넣고 빼 보세요.</p>'+
@@ -1152,15 +1180,12 @@ function bindSettings(kind){
   });
   q('setStart').addEventListener('change',function(){ if(validTime(this.value)){ state.settings.startTime=this.value; save(); updateClock(); } });
   q('setDepart').addEventListener('change',function(){ if(validTime(this.value)){ state.settings.departTime=this.value; save(); updateClock(); } });
-  function applyRegion(){
-    var el=q('setRegion');
-    var v=String(el.value||'').trim().slice(0,20)||'서울';
-    el.value=v; state.settings.region=v; save();
+  q('setRegion').addEventListener('change',function(){
+    var v=String(this.value||'').trim()||'서울';
+    state.settings.region=v; save();
     try{ localStorage.removeItem(WKEY); }catch(e){}
     weatherState='idle'; refreshWeather(true); toast(v+' 날씨로 바꿨어요');
-  }
-  q('setRegion').addEventListener('change',applyRegion);
-  q('setRegionSave').addEventListener('click',applyRegion);
+  });
   q('setSound').addEventListener('change',function(){ state.settings.sound=this.checked; save(); if(this.checked) ding(true); });
   [].forEach.call(document.querySelectorAll('#modeSeg .seg-btn'),function(b){
     b.addEventListener('click',function(){
