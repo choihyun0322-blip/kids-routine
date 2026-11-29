@@ -497,7 +497,7 @@ function sanitizeItems(kind,arr){
     var t=String(it.t||it.label||'').trim();
     if(!t) return;
     seen[id]=1;
-    out.push({id:id,e:String(it.e||it.emoji||'⭐').slice(0,8),t:t.slice(0,40),at:validTime(it.at)?it.at:''});
+    out.push({id:id,e:String(it.e||it.emoji||'⭐').slice(0,16),t:t.slice(0,40),at:validTime(it.at)?it.at:''});
   });
   return out.length?out:defaultItems(kind);
 }
@@ -1104,7 +1104,7 @@ function renderEditor(kind){
   var items=itemsOf(kind);
   box.innerHTML=items.map(function(it){
     return '<div class="editor-row" data-id="'+esc(it.id)+'">'+
-      '<input class="input er-emoji" data-f="e" value="'+esc(it.e)+'" maxlength="8" aria-label="아이콘">'+
+      '<input class="input er-emoji" data-f="e" value="'+esc(it.e)+'" maxlength="16" aria-label="아이콘">'+
       '<input class="input er-label" data-f="t" value="'+esc(it.t)+'" maxlength="40" aria-label="항목 이름">'+
       '<input class="input er-time" data-f="at" type="time" value="'+esc(it.at)+'" aria-label="시간(선택)">'+
       '<button class="er-btn" data-a="up" aria-label="위로" title="위로">▲</button>'+
@@ -1247,7 +1247,7 @@ function bindSettings(kind){
     var it=null;
     for(var i=0;i<arr.length;i++) if(arr[i].id===row.dataset.id){ it=arr[i]; break; }
     if(!it) return;
-    if(f==='e'){ it.e=String(e.target.value||'').trim().slice(0,8)||'⭐'; e.target.value=it.e; }
+    if(f==='e'){ it.e=String(e.target.value||'').trim().slice(0,16)||'⭐'; e.target.value=it.e; }
     else if(f==='t'){ var v=String(e.target.value||'').trim().slice(0,40); if(!v){ e.target.value=it.t; return; } it.t=v; }
     else if(f==='at'){ it.at=validTime(e.target.value)?e.target.value:''; }
     save(); refreshMain();
