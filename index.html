@@ -400,7 +400,7 @@ window.addEventListener('unhandledrejection',function(e){window.__kidsErrors.pus
 'use strict';
 
 /* ============================================================
-   아이 루틴 대시보드 v1.0.0
+   아이 루틴 대시보드 v1.0.1
    - 서버·클라우드 없이 localStorage 에만 저장 (기기별 독립)
    - 순수 루틴 체크 + 별 도장 + 친구 도감 + 보상 목표
 ============================================================ */
@@ -1153,7 +1153,7 @@ function openSettings(){
   '<div class="sec"><h3>💾 저장·기록</h3>'+
     '<p class="hint">체크·별·도감·이름은 이 브라우저(기기)에만 저장돼요. 링크를 받은 사람마다 각자 저장되니 다른 사람 기록과 섞이지 않아요.</p>'+
     '<button class="btn danger" id="resetData" style="margin-top:10px">별·도감·기록 모두 지우기</button></div>'+
-  '<div class="sec"><p class="hint">아이 루틴 대시보드 v1.0.0 · GitHub Pages에서 무료로 열려요</p></div>';
+  '<div class="sec"><p class="hint">아이 루틴 대시보드 v1.0.1 · GitHub Pages에서 무료로 열려요</p></div>';
   openSheet(html,{wide:true});
   bindSettings(k);
   renderEditor(k);
@@ -1359,7 +1359,7 @@ function init(){
   lastDay=dateKey();
   if(!state.settings.onboarded) setTimeout(openWelcome,350);
 }
-window.__kids={state:function(){return state;},key:KEY,version:'1.0.0'};
+window.__kids={state:function(){return state;},key:KEY,version:'1.0.1'};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
 else init();
 })();
