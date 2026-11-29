@@ -43,13 +43,13 @@ html.modal-open,html.modal-open body{overflow:hidden}
 /* ===== 상단 ===== */
 .topbar{
   position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:10px clamp(12px,2.4vw,24px);
   padding-top:calc(10px + env(safe-area-inset-top));
   background:rgba(255,250,243,.88);
   backdrop-filter:saturate(1.1) blur(10px);-webkit-backdrop-filter:saturate(1.1) blur(10px);
   border-bottom:1px solid var(--line);
 }
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:1280px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-mark{font-size:1.5rem;line-height:1;filter:drop-shadow(0 2px 4px rgba(245,158,11,.35))}
 .brand-text{display:flex;flex-direction:column;min-width:0}
@@ -80,6 +80,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 /* ===== 탭 ===== */
 .tabbar{
   display:flex;align-items:center;gap:8px;
+  width:100%;max-width:1280px;margin:0 auto;
   padding:10px clamp(12px,2.4vw,24px) 2px;
   overflow-x:auto;scrollbar-width:none;
 }
@@ -351,7 +352,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 </head>
 <body>
 <div class="app">
-  <header class="topbar">
+  <header class="topbar"><div class="topbar-in">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">🌟</span>
       <div class="brand-text">
@@ -376,7 +377,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       <button id="btnSettings" class="tool" title="설정" aria-label="설정">⚙️</button>
       <button id="btnRefresh" class="tool" title="새로고침" aria-label="새로고침">🔄</button>
     </div>
-  </header>
+  </div></header>
 
   <nav class="tabbar" id="tabbar" aria-label="루틴 탭"></nav>
   <main id="main"></main>
